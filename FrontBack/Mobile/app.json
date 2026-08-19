@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Sétima Maior",
+    "slug": "setima-maior-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#17130e",
+    "splash": {
+      "backgroundColor": "#17130e"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.setimamaior.mobile"
+    },
+    "android": {
+      "package": "com.setimamaior.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#17130e"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/setima-maior-logo.png"
+    }
+  }
+}

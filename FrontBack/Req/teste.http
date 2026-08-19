@@ -1,0 +1,104 @@
+### Arquivo de testes da API (extensão REST Client — Plugins/humao.rest-client-*.vsix)
+### Cada bloco começa com "###" e vira um link "Send Request" no VS Code.
+### Servidor: Server/index.js (rode "npm start" dentro da pasta Server antes de testar)
+
+@baseUrl = http://localhost:3000
+
+### Listar todos os produtos da vitrine
+GET {{baseUrl}}/produtos
+
+### Listar produtos filtrando por categoria e/ou busca por nome (query params aceitos pelo backend)
+GET {{baseUrl}}/produtos?categoria=Saxofones&busca=Selmer
+
+### Cadastrar produto novo (sem foto)
+POST {{baseUrl}}/produtos
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nome"
+
+Sax tenor Selmer Mark VI
+--WebAppBoundary
+Content-Disposition: form-data; name="valor"
+
+28500.00
+--WebAppBoundary
+Content-Disposition: form-data; name="estoque"
+
+1
+--WebAppBoundary
+Content-Disposition: form-data; name="categoria"
+
+Saxofones
+--WebAppBoundary--
+
+### Cadastrar produto novo COM foto (troque o caminho do arquivo pelo de uma imagem sua)
+POST {{baseUrl}}/produtos
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nome"
+
+Trompete Bach Stradivarius 37
+--WebAppBoundary
+Content-Disposition: form-data; name="valor"
+
+14200.00
+--WebAppBoundary
+Content-Disposition: form-data; name="estoque"
+
+3
+--WebAppBoundary
+Content-Disposition: form-data; name="categoria"
+
+Trompetes
+--WebAppBoundary
+Content-Disposition: form-data; name="foto"; filename="foto.jpg"
+Content-Type: image/jpeg
+
+< ./foto-exemplo.jpg
+--WebAppBoundary--
+
+### Atualizar produto existente (troque o :id pelo ID retornado no GET /produtos)
+PUT {{baseUrl}}/produtos/1
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="nome"
+
+Sax tenor Selmer Mark VI (revisado)
+--WebAppBoundary
+Content-Disposition: form-data; name="valor"
+
+27900.00
+--WebAppBoundary
+Content-Disposition: form-data; name="estoque"
+
+2
+--WebAppBoundary
+Content-Disposition: form-data; name="categoria"
+
+Saxofones
+--WebAppBoundary--
+
+### Excluir produto (troque o :id)
+DELETE {{baseUrl}}/produtos/1
+
+### Criar conta de cliente (TIPO fica "cliente" automaticamente no backend)
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Emerson Rocha",
+    "login": "emerson",
+    "senha": "123456"
+}
+
+### Login (cliente ou admin — o backend devolve o TIPO de quem logou)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "login": "admin",
+    "senha": "admin123"
+}
